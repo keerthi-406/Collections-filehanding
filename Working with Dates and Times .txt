@@ -1,0 +1,136 @@
+Working with Dates and Times in Java (Beginner-Friendly)
+
+Java provides the java.time package (introduced in Java 8) to work with dates and times more easily and safely.
+
+⭐ 1. Important Classes in java.time
+Class	Purpose
+LocalDate	Stores only Date (Year, Month, Day)
+LocalTime	Stores only Time (Hours, Minutes, Seconds)
+LocalDateTime	Stores both Date + Time
+DateTimeFormatter	Formats date/time
+Period	Calculates difference between dates
+Duration	Calculates difference between times
+
+These are the main classes students should learn.
+
+⭐ 2. Using LocalDate
+✔ Get Today’s Date
+LocalDate today = LocalDate.now();
+
+
+Example output:
+
+2025-12-07
+
+✔ Specifying a Date
+LocalDate dob = LocalDate.of(2000, 5, 25);
+
+✔ Accessing Parts of Date
+today.getYear();
+today.getMonth();
+today.getDayOfMonth();
+today.getDayOfWeek();
+
+⭐ 3. Using LocalTime
+✔ Get Current Time
+LocalTime now = LocalTime.now();
+
+✔ Create a Custom Time
+LocalTime time = LocalTime.of(10, 30, 45);
+
+✔ Access Time Components
+now.getHour();
+now.getMinute();
+now.getSecond();
+
+⭐ 4. Using LocalDateTime
+✔ Get Date + Time Together
+LocalDateTime dt = LocalDateTime.now();
+
+✔ Create Custom DateTime
+LocalDateTime dt2 = LocalDateTime.of(2025, 12, 7, 22, 30);
+
+⭐ 5. Formatting Dates and Times
+
+We use DateTimeFormatter.
+
+✔ Format Date Example
+LocalDate today = LocalDate.now();
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+String result = today.format(formatter);
+
+
+Output:
+
+07-12-2025
+
+✔ Common patterns:
+Pattern	Meaning
+dd	Day (01–31)
+MM	Month (01–12)
+yyyy	Year
+HH	Hours (00–23)
+mm	Minutes
+ss	Seconds
+⭐ 6. Parsing (Converting String → Date)
+String dateStr = "15-08-2025";
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+LocalDate date = LocalDate.parse(dateStr, formatter);
+
+⭐ 7. Adding and Subtracting Dates
+LocalDate d = LocalDate.now();
+d.plusDays(5);
+d.minusMonths(2);
+d.plusYears(1);
+
+
+Similarly for time:
+
+LocalTime t = LocalTime.now();
+t.plusHours(3);
+
+⭐ 8. Finding Difference Between Two Dates (Period)
+LocalDate d1 = LocalDate.of(2020, 1, 1);
+LocalDate d2 = LocalDate.of(2025, 1, 1);
+
+Period p = Period.between(d1, d2);
+
+
+Output:
+
+5 years 0 months 0 days
+
+⭐ 9. Difference Between Times (Duration)
+LocalTime t1 = LocalTime.of(10, 0);
+LocalTime t2 = LocalTime.of(12, 30);
+
+Duration d = Duration.between(t1, t2);
+
+⭐ 10. Why Use the New java.time Package?
+
+Because older classes (Date, Calendar) were:
+
+confusing
+
+not thread-safe
+
+unpredictable
+
+The new API is:
+
+easy
+
+reliable
+
+modern
+
+🎯 Summary for Students
+Feature	Class
+Only Date	LocalDate
+Only Time	LocalTime
+Date + Time	LocalDateTime
+Format/Parse	DateTimeFormatter
+Difference (date)	Period
+Difference (time)	Duration

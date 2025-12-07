@@ -1,0 +1,109 @@
+HashMap for Key–Value Pairs 
+
+🔹 1. What is a HashMap?
+
+A HashMap is a data structure in Java that stores data in key–value pairs.
+
+Think of it like a dictionary:
+
+Key → the word
+
+Value → meaning
+
+In HashMap:
+
+Key → unique
+
+Value → can be duplicate
+
+Example:
+
+Key: Student Roll Number
+
+Value: Student Name
+
+🔹 2. Syntax
+HashMap<Integer, String> map = new HashMap<>();
+
+
+Here:
+
+Integer → type of key
+
+String → type of value
+
+🔹 3. Why do we use HashMap?
+
+Because it gives:
+
+Fast search
+
+Fast access
+
+Fast updates
+
+You can find a value instantly using its key.
+
+🔹 4. Basic Operations in HashMap
+✔ Add key–value pair
+map.put(101, "Keerthi");
+map.put(102, "Sravani");
+
+✔ Get value using key
+System.out.println(map.get(101));  // Keerthi
+
+✔ Update value
+map.put(101, "Keerthi Maddukuri"); // overwrites old value
+
+✔ Remove key–value pair
+map.remove(102);
+
+✔ Check if key exists
+map.containsKey(101);
+
+✔ Check size
+map.size();
+
+🔹 5. Keys Must Be Unique
+
+If you try:
+
+map.put(101, "Keerthi");
+map.put(101, "Sravani");
+
+
+Second value overwrites the first one.
+
+🔹 6. Values Can Be Duplicate
+map.put(101, "A");
+map.put(102, "A");   // Allowed
+
+🔹 7. Iterating a HashMap
+✔ Using entrySet()
+for (Map.Entry<Integer, String> entry : map.entrySet()) {
+    System.out.println(entry.getKey() + " : " + entry.getValue());
+}
+
+🔹 8. Real-Life Examples
+Key	Value
+Roll Number	Student Name
+Employee ID	Employee Details
+Bank Account No	Balance
+Username	Password
+🔹 9. When to Use HashMap?
+
+Use it when:
+
+You want fast lookup using a key
+
+Data is in key → value form
+
+Order does not matter
+
+🔹 10. Important Notes
+
+HashMap does NOT maintain order
+
+Use LinkedHashMap if order matters
+
+Use TreeMap if sorted keys are needed

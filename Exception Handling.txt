@@ -1,0 +1,152 @@
+Exception Handling in Java (try – catch – finally)
+🔹 1. What is an Exception?
+
+An exception is an unwanted situation that occurs while a program is running and causes it to stop.
+
+Examples:
+
+Dividing by zero
+
+Accessing invalid array index
+
+File not found
+
+Null value access
+
+Exception handling helps the program continue running instead of stopping.
+
+⚙️ 2. try – catch – finally Structure
+try {
+    // code that can cause an exception
+} 
+catch (ExceptionType e) {
+    // what to do if exception occurs
+} 
+finally {
+    // code that always executes (optional)
+}
+
+🔹 3. try Block
+
+Contains the risky code
+
+If exception occurs → control moves to catch
+
+If no exception → catch block is skipped
+
+Example risky code:
+
+int result = 10 / 0;
+
+🔹 4. catch Block
+
+Handles the exception
+
+Prevents program from stopping
+
+You can print an error message or fix the issue
+
+Example:
+
+catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero!");
+}
+
+🔹 5. finally Block
+
+Always executes, no matter what
+
+Runs even if:
+
+exception occurs
+
+exception does not occur
+
+you use return statement
+
+Used mainly for:
+
+Closing files
+
+Closing database connections
+
+Cleaning resources
+
+Example:
+
+finally {
+    System.out.println("Program finished.");
+}
+
+🧠 6. Simple Example
+try {
+    int a = 10 / 0;  // risky
+    System.out.println("Result: " + a);
+}
+catch (ArithmeticException e) {
+    System.out.println("Error: Cannot divide by zero");
+}
+finally {
+    System.out.println("finally block always runs");
+}
+
+Output:
+Error: Cannot divide by zero
+finally block always runs
+
+🔹 7. Multiple catch Blocks
+
+You can handle different exceptions separately:
+
+try {
+    int[] arr = {1, 2, 3};
+    System.out.println(arr[5]);   // risky
+}
+catch (ArithmeticException e) {
+    System.out.println("Math error");
+}
+catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Index out of range");
+}
+catch (Exception e) {
+    System.out.println("Some other error");
+}
+
+🔹 8. Important Rules
+
+✔ Catch blocks must be ordered from specific → general
+✔ There can be only one try for a group
+✔ You can have:
+
+many catch blocks
+
+zero or one finally block
+
+finally block is optional but recommended
+
+🔹 9. Real-Time Example
+
+File handling:
+
+BufferedReader br = null;
+
+try {
+    br = new BufferedReader(new FileReader("data.txt"));
+    System.out.println(br.readLine());
+}
+catch (IOException e) {
+    System.out.println("File not found or error reading file");
+}
+finally {
+    try {
+        if (br != null) br.close();    // always close
+    } catch (IOException e) {
+        System.out.println("Error closing file");
+    }
+}
+
+🔚 Summary for Students
+Block	Purpose
+try	Write risky code
+catch	Handle the exception
+finally	Always runs, cleanup work

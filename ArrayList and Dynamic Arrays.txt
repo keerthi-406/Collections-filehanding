@@ -1,0 +1,116 @@
+✅ ArrayList and Dynamic Arrays – Simple Explanation
+🔹 1. What is a Dynamic Array?
+
+A dynamic array is an array whose size can grow or shrink automatically when needed.
+
+In a normal array:
+
+Size is fixed
+
+You must decide the size in advance
+
+If the array becomes full, you cannot add more elements
+
+But in a dynamic array:
+
+Size increases automatically when it becomes full
+
+You can add or remove elements easily
+
+It provides flexibility
+
+Think of it like a rubber band: it stretches as needed.
+
+🔹 2. What is an ArrayList in Java?
+
+In Java, the ArrayList is a class from java.util package that behaves like a dynamic array.
+
+✔ ArrayList features:
+
+Size increases automatically
+
+Allows adding elements anywhere
+
+Allows removing elements
+
+Supports duplicates
+
+Uses indexing (like normal arrays)
+
+✔ Syntax:
+ArrayList<Integer> list = new ArrayList<>();
+
+🔹 3. How ArrayList works internally (simple explanation)
+
+Even though we say ArrayList is dynamic, internally it uses a normal array.
+
+When the array becomes full:
+
+It creates a new bigger array (usually double size)
+
+Copies old elements to new array
+
+Adds the new element
+
+This resizing happens automatically, we don’t see it.
+
+🔹 4. Differences: Array vs ArrayList
+Feature	Array	ArrayList
+Size	Fixed	Dynamic
+Adding elements	Not easy	Very easy
+Removing elements	Difficult	Easy
+Data types	Can store primitives (int)	Only objects (Integer)
+Performance	Fast (no resizing)	Slightly slower due to resizing
+Syntax	int[] arr = new int[5];	ArrayList<Integer> list = new ArrayList<>();
+🔹 5. Common ArrayList Methods
+Method	Meaning
+add()	Add element
+get()	Get element by index
+set()	Update element
+remove()	Remove element
+size()	Number of elements
+clear()	Removes all elements
+
+Example:
+
+ArrayList<String> names = new ArrayList<>();
+
+names.add("Keerthi");
+names.add("Sravani");
+names.add("Anjali");
+
+System.out.println(names.get(1));  // Sravani
+
+🔹 6. When should you use ArrayList?
+
+Use Array when:
+
+Size is known and fixed
+
+Performance is important
+
+Storing primitives (int, char)
+
+Use ArrayList when:
+
+Size changes often
+
+Need easy add/remove operations
+
+Want flexibility
+
+🔹 7. Real-time example
+
+Imagine maintaining a student list:
+
+Students may join or leave anytime
+
+Size keeps changing
+
+➡ ArrayList is perfect.
+
+But if you store fixed subjects like 5 semesters:
+
+Size won’t change
+
+➡ Use Array.

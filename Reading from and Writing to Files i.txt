@@ -1,0 +1,135 @@
+Reading from and Writing to Files in Java (Beginner-Friendly)
+
+Java provides classes to handle file operations:
+
+FileWriter / BufferedWriter → for writing to files
+
+FileReader / BufferedReader → for reading from files
+
+These classes are found in the java.io package.
+
+✅ 1. Writing to a File
+🔹 What happens when you write?
+
+Java opens the file
+
+Writes the text
+
+If file does not exist, Java creates it
+
+If file exists, it writes (either replaces or appends)
+
+🔹 Important classes:
+
+FileWriter → writes characters
+
+BufferedWriter → faster writing
+
+🔹 Steps to Write to a File
+
+Create a FileWriter object
+
+Wrap it in BufferedWriter
+
+Use write() to write
+
+Close the file
+
+Example Explanation:
+BufferedWriter writer = new BufferedWriter(new FileWriter("data.txt"));
+writer.write("Hello students");
+writer.close();
+
+
+✔ Creates data.txt
+✔ Writes text to it
+✔ Saves it
+
+Write WITHOUT replacing old content
+
+Use append mode (true):
+
+new FileWriter("data.txt", true)
+
+✅ 2. Reading from a File
+🔹 Important classes:
+
+FileReader → reads characters
+
+BufferedReader → reads lines faster
+
+🔹 Steps to Read
+
+Create FileReader
+
+Wrap it using BufferedReader
+
+Read line by line using readLine()
+
+Stop when you get null
+
+Close the file
+
+Example Explanation:
+BufferedReader reader = new BufferedReader(new FileReader("data.txt"));
+String line = reader.readLine();
+while (line != null) {
+    System.out.println(line);
+    line = reader.readLine();
+}
+reader.close();
+
+
+✔ Reads line by line
+✔ Stops at end of file
+✔ Prints content
+
+✅ 3. Where is the File Stored?
+
+When running in Eclipse, files are stored inside your project folder:
+
+YourProject/
+   ├─ src/
+   ├─ bin/
+   ├─ data.txt  (your file)
+
+
+If you cannot find it:
+
+Right-click project → Refresh
+
+Then check project root folder
+
+✅ 4. Common Problems and Fixes
+❗ Problem: “File not found”
+
+Reason:
+
+Wrong relative path
+Fix:
+
+Put file in project root
+
+Use full absolute path if needed
+
+❗ Problem: Data not saving
+
+Reason:
+
+You forgot close()
+Fix:
+
+Always close writer after writing
+
+❗ Problem: File not visible in Eclipse
+
+Fix:
+
+Click Refresh button
+
+✅ 5. When to Use Which Class?
+Purpose	Class
+Write small text	FileWriter
+Write large text (fast)	BufferedWriter
+Read small text	FileReader
+Read line by line (fast)	BufferedReader
